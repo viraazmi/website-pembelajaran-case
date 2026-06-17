@@ -1,59 +1,116 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# README PROYEK
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Pengembangan Website Sebagai Media Pembelajaran pada Materi Berpikir Komputasional dan Dasar Pemrograman untuk Siswa Kelas X SMK
 
-## About Laravel
+### Deskripsi Proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Website ini merupakan media pembelajaran berbasis web yang dikembangkan untuk mendukung proses pembelajaran pada materi Berpikir Komputasional dan Dasar Pemrograman bagi siswa kelas X SMK. Sistem dirancang agar siswa dapat mengakses materi pembelajaran kapan saja dan di mana saja tanpa terbatas oleh jam pembelajaran di kelas.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Website menyediakan dua jenis pengguna, yaitu guru dan siswa. Guru dapat mengelola kelas, materi pembelajaran, video pembelajaran, studi kasus, quiz, dan data siswa. Sementara itu, siswa dapat mengakses materi, mengerjakan quiz, melihat progres belajar, serta memantau pencapaian pembelajaran melalui sistem level dan XP yang tersedia pada dashboard.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Fitur utama yang tersedia pada sistem antara lain:
 
-## Learning Laravel
+* Login dan autentikasi pengguna
+* Dashboard Guru
+* Dashboard Siswa
+* Kelola Kelas
+* Kelola Materi Pembelajaran
+* Kelola Video Pembelajaran
+* Studi Kasus
+* Quiz
+* Data Siswa
+* Statistik Pembelajaran
+* Sistem Level dan XP
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Framework dan Teknologi yang Digunakan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Sistem dikembangkan menggunakan beberapa teknologi sebagai berikut:
 
-## Laravel Sponsors
+| Teknologi          | Kegunaan                               |
+| ------------------ | -------------------------------------- |
+| Laravel 12         | Framework backend                      |
+| PHP                | Bahasa pemrograman utama               |
+| Tailwind CSS       | Framework CSS untuk tampilan antarmuka |
+| Alpine.js          | Interaktivitas frontend                |
+| MySQL              | Database Management System             |
+| Laragon            | Local development environment          |
+| Visual Studio Code | Code editor                            |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Cara Menjalankan Aplikasi
 
-### Premium Partners
+#### 1. Persiapan
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Pastikan perangkat telah terpasang:
 
-## Contributing
+* PHP
+* Composer
+* MySQL
+* Laragon
+* Visual Studio Code (opsional)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+#### 2. Menjalankan Database
 
-## Code of Conduct
+* Buka Laragon.
+* Aktifkan Apache dan MySQL.
+* Buat database dengan nama:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```text
+webpem_case
+```
 
-## Security Vulnerabilities
+#### 3. Konfigurasi Environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka file `.env` kemudian sesuaikan konfigurasi database:
 
-## License
+```text
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=webpem_case
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### 4. Install Dependency
+
+Buka terminal pada folder project lalu jalankan:
+
+```bash
+composer install
+```
+
+#### 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+#### 6. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+#### 7. Menjalankan Aplikasi
+
+Jalankan perintah:
+
+```bash
+php artisan serve
+```
+
+atau melalui Laragon dengan Virtual Host yang telah dikonfigurasi.
+
+#### 8. Akses Website
+
+Buka browser dan akses:
+
+```text
+http://127.0.0.1:8000
+```
+
+atau
+
+```text
+http://web_pembelajaran_case.test
+```
